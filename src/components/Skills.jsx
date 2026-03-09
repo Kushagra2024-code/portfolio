@@ -41,9 +41,7 @@ const Skills = () => {
       skills: [
         { name: 'Flutter', icon: SiFlutter, color: '#02569B' },
         { name: 'React', icon: SiReact, color: '#61DAFB' },
-        { name: 'React Native', icon: SiReact, color: '#61DAFB' },
         { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
-        { name: 'Express.js', icon: SiExpress, color: '#000000' },
         { name: 'Next.js', icon: SiNextdotjs, color: '#000000' },
       ],
     },
