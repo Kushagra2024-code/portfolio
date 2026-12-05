@@ -33,14 +33,41 @@
 }
 
 .glass-hover:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 12px 32px -12px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 14px 36px -12px rgba(56, 189, 248, 0.22);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 45%, #c084fc 75%, #38bdf8 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: gradientShift 5s ease infinite;
 }
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -28px, 0) scale(1.06); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-26px, 22px, 0) scale(1.05); }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.orb-1 { animation: floatSlow 14s ease-in-out infinite; }
+.orb-2 { animation: floatReverse 17s ease-in-out infinite; }
+.orb-3 { animation: floatSlow 20s ease-in-out infinite; }
+.float-card { animation: floatCard 6s ease-in-out infinite; }

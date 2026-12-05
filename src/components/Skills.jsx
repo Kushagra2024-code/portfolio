@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SKILL_GROUPS } from '../data/portfolioData';
 
 export default function Skills() {
@@ -8,7 +9,14 @@ export default function Skills() {
   const total = filtered.reduce((acc, g) => acc + g.items.length, 0);
 
   return (
-    <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6 border-t border-white/5">
+    <motion.section
+      id="skills"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55 }}
+      className="py-16 sm:py-20 px-4 sm:px-6 border-t border-white/5"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -20,8 +28,10 @@ export default function Skills() {
 
         <div className="flex flex-wrap gap-2 mb-8">
           {categories.map((cat) => (
-            <button
+            <motion.button
               key={cat}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
               type="button"
               onClick={() => setActive(cat)}
               className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
@@ -31,30 +41,40 @@ export default function Skills() {
               }`}
             >
               {cat}
-            </button>
+            </motion.button>
           ))}
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((group) => (
-            <div key={group.category} className="glass glass-hover rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <span className={`px-2.5 py-1 rounded-lg text-xs font-mono border ${group.accent}`}>
-                  {group.items.length}
-                </span>
-                <h3 className="font-bold text-white">{group.category}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((skill) => (
-                  <span key={skill} className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-white/10 text-xs sm:text-sm font-medium text-slate-200">
-                    {skill}
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((group) => (
+              <motion.div
+                layout
+                key={group.category}
+                initial={{ opacity: 0, scale: 0.94, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.3 }}
+                className="glass glass-hover rounded-2xl p-6"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <span className={`px-2.5 py-1 rounded-lg text-xs font-mono border ${group.accent}`}>
+                    {group.items.length}
                   </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+                  <h3 className="font-bold text-white">{group.category}</h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span key={skill} className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-white/10 text-xs sm:text-sm font-medium text-slate-200">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

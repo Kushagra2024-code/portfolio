@@ -1,10 +1,18 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { FaCodeBranch, FaCheckCircle, FaExternalLinkAlt } from 'react-icons/fa';
 import { OPEN_SOURCE } from '../data/portfolioData';
 
 export default function OpenSource() {
   return (
-    <section id="opensource" className="py-16 sm:py-20 px-4 sm:px-6 border-t border-white/5">
+    <motion.section
+      id="opensource"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55 }}
+      className="py-16 sm:py-20 px-4 sm:px-6 border-t border-white/5"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="mb-10">
           <p className="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">04 / Community</p>
@@ -13,7 +21,14 @@ export default function OpenSource() {
 
         <div className="space-y-6">
           {OPEN_SOURCE.map((item) => (
-            <div key={item.project} className="glass glass-hover rounded-2xl p-6 sm:p-8">
+            <motion.div
+              key={item.project}
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="glass glass-hover rounded-2xl p-6 sm:p-8"
+            >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400 shrink-0">
@@ -53,17 +68,24 @@ export default function OpenSource() {
               </div>
 
               <ul className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-                {item.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3">
+                {item.highlights.map((h, idx) => (
+                  <motion.li
+                    key={h}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.08 }}
+                    className="flex items-start gap-3"
+                  >
                     <FaCheckCircle className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />
                     <span>{h}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
