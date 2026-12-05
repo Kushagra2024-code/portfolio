@@ -1,110 +1,96 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'opensource', label: 'Open Source' },
+  { id: 'cp', label: 'CP' },
+  { id: 'achievements', label: 'Achievements' },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      const y = window.scrollY;
+      let current = '';
+      for (const link of LINKS) {
+        const el = document.getElementById(link.id);
+        if (el && y >= el.offsetTop - 120) current = link.id;
+      }
+      setActive(current);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'CP Stats', href: '#cp' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-dark-200/80 backdrop-blur-lg shadow-lg'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
-          >
-            Kushagra
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.querySelector(link.href)?.scrollIntoView({
-                      behavior: 'smooth'
-                    });
-                  }}
-                >
-                  {link.name}
-                </motion.a>
-              ))}
-            </div>
+    <header className="sticky top-0 z-40 glass border-b border-white/10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#home" className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-mono font-bold text-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            K
           </div>
+          <span className="font-bold tracking-tight text-white text-base sm:text-lg">Kushagra</span>
+        </a>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white focus:outline-none"
-            >
-              {isOpen ? <HiX size={28} /> : <HiMenu size={28} />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      <motion.div
-        initial={false}
-        animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
-        className="md:hidden overflow-hidden bg-dark-200/95 backdrop-blur-lg"
-      >
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          {navLinks.map((link) => (
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+          {LINKS.map((link) => (
             <a
-              key={link.name}
-              href={link.href}
-              className="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
-              onClick={(e) => {
-                e.preventDefault();
-                setIsOpen(false);
-                document.querySelector(link.href)?.scrollIntoView({
-                  behavior: 'smooth'
-                });
-              }}
+              key={link.id}
+              href={`#${link.id}`}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                active === link.id
+                  ? 'text-sky-400 bg-white/5'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
             >
-              {link.name}
+              {link.label}
             </a>
           ))}
-        </div>
-      </motion.div>
-    </motion.nav>
-  );
-};
+          <a
+            href="#contact"
+            className="ml-2 px-4 py-1.5 rounded-lg text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors"
+          >
+            Contact
+          </a>
+        </nav>
 
-export default Navbar;
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+          aria-label="Toggle menu"
+        >
+          {open ? <HiX className="w-5 h-5" /> : <HiMenu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="md:hidden border-t border-white/10 bg-dark-200/95 backdrop-blur-xl px-4 py-3 space-y-1">
+          {LINKS.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={() => setOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-400 hover:bg-white/10"
+          >
+            Contact
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}

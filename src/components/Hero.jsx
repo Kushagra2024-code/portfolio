@@ -1,149 +1,142 @@
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { FaGithub, FaLinkedin, FaFileDownload } from 'react-icons/fa';
-import { HiArrowDown } from 'react-icons/hi';
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from 'react-icons/fa';
+import { PROFILE } from '../data/portfolioData';
 
-const Hero = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
+export default function Hero() {
+  const [imgError, setImgError] = useState(false);
 
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-dark-300 via-dark-200 to-dark-100"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }}></div>
-      </div>
+    <section id="home" className="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="lg:col-span-8 space-y-6"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs sm:text-sm font-medium text-sky-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>B.Tech CS &amp; Business @ IIIT Lucknow &bull; CGPA {PROFILE.education.cgpa}</span>
+          </div>
 
-      {/* Content */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
-      >
-        <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-lg sm:text-xl text-gray-400 mb-4">Hi, I'm</h2>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-gradient">
-              Kushagra
-            </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+            Hi, I&apos;m <span className="text-gradient">{PROFILE.name}</span>
           </h1>
-        </motion.div>
 
-        <motion.div variants={itemVariants} className="mb-8 h-20">
-          <TypeAnimation
-            sequence={[
-              'Computer Science Student',
-              2000,
-              'Competitive Programmer',
-              2000,
-              'App Developer',
-              2000,
-              'Agentic AI Developer',
-              2000,
-              'Problem Solver',
-              2000,
-            ]}
-            wrapper="h2"
-            speed={50}
-            className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-300"
-            repeat={Infinity}
-          />
-        </motion.div>
+          <div className="text-lg sm:text-2xl font-mono text-slate-300 min-h-[2rem] flex items-center">
+            <span className="text-sky-400 mr-2">&gt;</span>
+            <TypeAnimation
+              sequence={[
+                'Full-Stack Developer',
+                2000,
+                'Competitive Programmer',
+                2000,
+                'Flutter & Real-Time Systems Builder',
+                2000,
+                'Open Source Contributor (AnkiDroid)',
+                2000,
+              ]}
+              wrapper="span"
+              speed={50}
+              repeat={Infinity}
+            />
+          </div>
 
-        <motion.p
-          variants={itemVariants}
-          className="text-lg sm:text-xl text-gray-400 mb-12 max-w-2xl mx-auto"
-        >
-          Passionate about solving complex algorithmic problems, building scalable applications, and exploring Agentic AI solutions.
-        </motion.p>
+          <p className="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Computer Science undergraduate at <strong className="text-slate-200 font-semibold">{PROFILE.education.institution}</strong> building real-time distributed web &amp; mobile systems, contributing to open source (<strong className="text-slate-200 font-semibold">AnkiDroid</strong>), and competing at high ratings across Codeforces, LeetCode, and CodeChef.
+          </p>
 
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap justify-center gap-4 mb-16"
-        >
-          <motion.a
-            href="https://github.com/Kushagra2024-code"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, y: -5 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-semibold shadow-lg hover:shadow-primary/50 transition-all duration-300"
-          >
-            <FaGithub size={20} />
-            <span>GitHub</span>
-          </motion.a>
-
-          <motion.a
-            href="https://linkedin.com/in/kushagra-823745328"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, y: -5 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center space-x-2 px-8 py-4 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full text-white font-semibold hover:bg-white/20 transition-all duration-300"
-          >
-            <FaLinkedin size={20} />
-            <span>LinkedIn</span>
-          </motion.a>
-
-          <motion.a
-            href="https://drive.google.com/file/d/1EA3C5csx7qPRIuFq2ukXvM2W0tKCPq45/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, y: -5 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center space-x-2 px-8 py-4 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full text-white font-semibold hover:bg-white/20 transition-all duration-300"
-          >
-            <FaFileDownload size={20} />
-            <span>Resume</span>
-          </motion.a>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all"
+            >
+              <span>Explore Projects</span>
+              <FaArrowRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-sky-400/40 text-slate-200 hover:text-white font-medium text-sm transition-all"
+            >
+              <FaGithub className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-sky-400/40 text-slate-200 hover:text-white font-medium text-sm transition-all"
+            >
+              <FaLinkedin className="w-4 h-4" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-sky-400/40 text-slate-200 hover:text-white font-medium text-sm transition-all"
+            >
+              <FaEnvelope className="w-4 h-4" />
+              <span>Get in Touch</span>
+            </a>
+          </div>
         </motion.div>
 
         <motion.div
-          variants={itemVariants}
-          className="flex justify-center"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="lg:col-span-4"
         >
-          <motion.a
-            href="#about"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="text-gray-400 hover:text-white transition-colors duration-300"
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector('#about')?.scrollIntoView({
-                behavior: 'smooth'
-              });
-            }}
-          >
-            <HiArrowDown size={32} />
-          </motion.a>
+          <div className="glass rounded-2xl p-6 space-y-5 relative overflow-hidden">
+            <div className="flex items-center gap-4">
+              {!imgError ? (
+                <img
+                  src="/images/profile.jpg"
+                  alt="Kushagra"
+                  onError={() => setImgError(true)}
+                  className="w-16 h-16 rounded-2xl object-cover border border-sky-400/30 shadow-xl"
+                />
+              ) : (
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-600 flex items-center justify-center text-2xl font-extrabold text-white shadow-xl">
+                  K
+                </div>
+              )}
+              <div>
+                <h2 className="text-lg font-bold text-white">{PROFILE.name}</h2>
+                <p className="text-xs font-mono text-sky-400">{PROFILE.handle}</p>
+                <p className="text-xs text-slate-400 mt-0.5">{PROFILE.education.city}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl bg-slate-900/70 border border-white/5 p-3">
+                <div className="text-xl font-extrabold text-white">1600+</div>
+                <div className="text-xs text-slate-400">Problems Solved</div>
+              </div>
+              <div className="rounded-xl bg-slate-900/70 border border-white/5 p-3">
+                <div className="text-xl font-extrabold text-sky-400">2121</div>
+                <div className="text-xs text-slate-400">LeetCode Guardian</div>
+              </div>
+              <div className="rounded-xl bg-slate-900/70 border border-white/5 p-3">
+                <div className="text-xl font-extrabold text-indigo-400">1672</div>
+                <div className="text-xs text-slate-400">Codeforces Expert</div>
+              </div>
+              <div className="rounded-xl bg-slate-900/70 border border-white/5 p-3">
+                <div className="text-xl font-extrabold text-amber-400">2004</div>
+                <div className="text-xs text-slate-400">CodeChef 5★</div>
+              </div>
+            </div>
+
+            <div className="pt-1 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>Amazon ML Challenge &apos;26</span>
+              <span className="font-mono font-semibold text-emerald-400">Rank 155</span>
+            </div>
+          </div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
-};
-
-export default Hero;
+}
